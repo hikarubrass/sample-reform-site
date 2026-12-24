@@ -19,7 +19,10 @@
   <!-- 共通:header -->
   <a class="skip" href="#main">本文へ進む</a>
   <header>
-    <p class="band">制作サンプル・架空の会社です</p>
+    <div class="band">
+      <span>制作サンプル・架空の会社です</span>
+      <a href="#made">工夫した点</a>
+    </div>
     <div class="head">
       <div class="in">
         <a class="logo" href="index.html"><i></i>カベノウチ住まい店</a>
@@ -41,8 +44,8 @@
     <!-- 最初 -->
     <section class="top">
       <div class="in">
-        <h1><span class="b">家の場所ごとに、</span><span class="b">できることと、</span><span class="b">分からないことを。</span></h1>
-        <p class="lead">4つの場所に分けて紹介します。点線の部分は、開けてから状態が分かる所です。</p>
+        <h1><span class="b">家の場所<wbr>ごとに、</span><span class="b">できる<wbr>ことと、</span><span class="b">分からない<wbr>ことを。</span></h1>
+        <p class="lead">4つの場所に分けて紹介します。図の点線は、壁や床の中にあって、表からは見えない所です。</p>
         <nav class="jump" aria-label="場所">
           <a href="#bath">お風呂・洗面</a>
           <a href="#kitchen">台所・トイレ</a>
@@ -55,7 +58,7 @@
     <!-- お風呂・洗面 -->
     <section class="place" id="bath">
       <div class="in">
-        <h2><span class="num" aria-hidden="true">1</span>お風呂・洗面</h2>
+        <h2><span class="num" aria-hidden="true">1</span><span>お風呂・<wbr>洗面</span></h2>
         <figure class="fig">
           <svg viewBox="0 0 400 430" role="img" aria-labelledby="fig-bath-t">
             <title id="fig-bath-t">お風呂を横から切った図。浴そうと壁は実線、壁の裏の柱、床下の土台、排水の管は点線で描かれている。</title>
@@ -108,15 +111,16 @@
             <path class="kz-lead-o" d="M180 405L180 386.3"/>
             <circle cx="180" cy="386.3" r="2.6" fill="#8a3f14"/>
             <text class="kz-t" x="196" y="196" text-anchor="start">浴そう</text>
-            <path class="kz-lead" d="M200 200L190 214"/>
-            <circle cx="190" cy="214" r="2.6" fill="#26211e"/>
+            <path class="kz-lead" d="M218 201L217 240"/>
+            <circle cx="217" cy="240" r="2.6" fill="#26211e"/>
             <text class="kz-t" x="168" y="44" text-anchor="start">窓</text>
             <text class="kz-t" x="247" y="172" text-anchor="start">タイル</text>
             <path class="kz-lead" d="M298 167L335.1 167"/>
             <circle cx="335.1" cy="167" r="2.6" fill="#26211e"/>
-            <text class="kz-t" x="396" y="238" text-anchor="end">段差</text>
-            <path class="kz-lead" d="M368 244L368.9 286.8"/>
-            <circle cx="368.9" cy="286.8" r="2.6" fill="#26211e"/>
+            <path class="kz-thin" d="M308.1 288.8H332.1M320.1 299.8V288.8"/>
+            <text class="kz-t" x="282" y="262" text-anchor="start">段差</text>
+            <path class="kz-lead" d="M306 267L320.1 294.8"/>
+            <circle cx="320.1" cy="294.8" r="2.6" fill="#26211e"/>
           </svg>
         </figure>
         <div class="t">
@@ -163,7 +167,7 @@
     <!-- 台所・トイレ -->
     <section class="place" id="kitchen">
       <div class="in">
-        <h2><span class="num" aria-hidden="true">2</span>台所・トイレ</h2>
+        <h2><span class="num" aria-hidden="true">2</span><span>台所・<wbr>トイレ</span></h2>
         <figure class="fig">
           <svg viewBox="0 0 400 430" role="img" aria-labelledby="fig-kitchen-t">
             <title id="fig-kitchen-t">台所を横から切った図。流し台は実線、壁の中の水の管と床下の排水の管は点線で描かれている。</title>
@@ -210,8 +214,8 @@
             <path class="kz-white" d="M139.4 208.2L149.6 208.2L149.6 167.3L154.7 167.3L154.7 213.3L139.4 213.3Z"/>
             <text class="kz-t kz-to" x="8" y="176" text-anchor="start">壁の中の</text>
             <text class="kz-t kz-to" x="8" y="195" text-anchor="start">水の管</text>
-            <path class="kz-lead-o" d="M66 190L131.6 214"/>
-            <circle cx="131.6" cy="214" r="2.6" fill="#8a3f14"/>
+            <path class="kz-lead-o" d="M66 190L131.6 222"/>
+            <circle cx="131.6" cy="222" r="2.6" fill="#8a3f14"/>
             <text class="kz-t kz-to" x="196" y="420" text-anchor="start">床下の排水の管</text>
             <path class="kz-lead-o" d="M192 415L206.9 378"/>
             <circle cx="206.9" cy="378" r="2.6" fill="#8a3f14"/>
@@ -264,7 +268,7 @@
     <!-- 床・壁 -->
     <section class="place" id="floor">
       <div class="in">
-        <h2><span class="num" aria-hidden="true">3</span>床・壁</h2>
+        <h2><span class="num" aria-hidden="true">3</span><span>床・壁</span></h2>
         <figure class="fig plain">
           <svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-floor-t">
             <title id="fig-floor-t">床を1枚ずつずらした図。一番上の仕上げの板は実線、その下の下地の板と支える木は点線で描かれている。</title>
@@ -400,10 +404,10 @@
     <!-- 手すり・段差 -->
     <section class="place" id="handrail">
       <div class="in">
-        <h2><span class="num" aria-hidden="true">4</span>手すり・段差</h2>
+        <h2><span class="num" aria-hidden="true">4</span><span>手すり・<wbr>段差</span></h2>
         <figure class="fig plain">
           <svg viewBox="0 0 400 318" role="img" aria-labelledby="fig-handrail-t">
-            <title id="fig-handrail-t">壁を上から切った図。裏に柱がある所ではねじが届き、柱がない所では補強の板を足している。</title>
+            <title id="fig-handrail-t">壁を上から切った図。壁の裏の柱は点線で描かれている。柱がある所ではねじが柱に届き、柱がない所では壁の表に補強の板を足している。</title>
             <defs>
               <pattern id="fig-handrail-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect width="5" height="5" fill="#f8dec6"/>
@@ -445,8 +449,8 @@
             <rect class="kz-white" x="20" y="273" width="360" height="13" rx="6.5"/>
             <text class="kz-t kz-to" x="8" y="20" text-anchor="start">柱がある所</text>
             <text class="kz-t kz-to" x="228" y="20" text-anchor="start">柱がない所</text>
-            <text class="kz-t" x="8" y="146" text-anchor="start">ねじが届く</text>
-            <text class="kz-t" x="228" y="146" text-anchor="start">ねじが届かない</text>
+            <text class="kz-t" x="8" y="146" text-anchor="start">ねじが柱に届く</text>
+            <text class="kz-t" x="228" y="146" text-anchor="start">ねじが柱に届かない</text>
             <text class="kz-t" x="196" y="184" text-anchor="start">補強の板</text>
             <path class="kz-lead" d="M262 179L328 179L328 247"/>
             <circle cx="328" cy="247" r="2.6" fill="#26211e"/>
@@ -463,17 +467,17 @@
           <div class="two">
             <div class="fix">
               <h3>見て分かる所</h3>
-              <p>使う人に合う高さ、つかまる位置、段差の高さ</p>
+              <p>使う人に合う高さ、段差の高さ、道具で探した柱の位置</p>
             </div>
             <div class="opn">
               <h3>開けて分かる所</h3>
-              <p>ねじをしっかり止められる柱が、付けたい位置にあるか</p>
+              <p>柱の傷み、道具で探せない壁の中の様子</p>
             </div>
           </div>
           <div class="more-t">
             <div>
               <h3>先に話すこと</h3>
-              <p>壁の表の板だけでは、体重を支えられない所があります。柱がない位置では、板を足してから手すりを付けます。</p>
+              <p>手すりは、壁の裏の柱にねじで止めます。柱の位置は、見積もりのときに、壁の表から道具で探します。柱がない所に付けるときは、補強の板の金額も見積書に入れます。</p>
             </div>
             <div>
               <h3>頼めること</h3>
@@ -499,7 +503,7 @@
     <!-- 受けていない工事 -->
     <section class="sec">
       <div class="in split">
-        <h2>受けていない工事</h2>
+        <h2>受けて<wbr>いない<wbr>工事</h2>
         <p>屋根・外壁、増築、耐震の工事、柱や壁を抜く間取りの変更、夜間の水もれの修理は受けていません。相談の内容がこれに当たるときは、早めにお伝えします。</p>
       </div>
     </section>
@@ -508,12 +512,11 @@
     <section class="call">
       <div class="in">
         <div>
-          <h2><span class="b">工事をするか、</span><span class="b">決めていなくても</span><span class="b">大丈夫です。</span></h2>
+          <h2><span class="b">工事を<wbr>するか、</span><span class="b">決めて<wbr>いなくても</span><span class="b">大丈夫<wbr>です。</span></h2>
           <p class="lead">「床が沈む」「手すりを付けたい」だけでも相談できます。家を見て、分かることと分からないことを分けてお伝えします。</p>
         </div>
         <div>
           <a class="btn" href="contact.html">困っている所を相談する</a>
-          <p class="note">見本のフォームです。入力した内容は外へ送られません。</p>
         </div>
       </div>
     </section>
@@ -522,8 +525,8 @@
     <aside class="made" aria-label="この見本の工夫">
       <div class="in">
         <details>
-          <summary>制作の見本として、このページで工夫したこと</summary>
-          <p>工事の種類が増えても迷わないよう、家の場所で4つに分けました。どの場所も、説明の順番をそろえています。</p>
+          <summary>このページで工夫した点</summary>
+          <p id="made">工事の種類が多くても探しやすいよう、家の場所で4つに分けました。どの場所も同じ順番で説明しているので、比べながら読めます。</p>
         </details>
       </div>
     </aside>

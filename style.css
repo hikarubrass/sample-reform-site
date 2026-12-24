@@ -120,7 +120,7 @@ a:hover {
   padding: 0 var(--gap);
 }
 
-/* 見出しを、言葉の途中で折らないためのまとまり */
+/* 見出しを、言葉の途中で折らないためのまとまり。文字がとても大きいときは、中の <wbr> の所で折れる */
 .b {
   display: inline-block;
 }
@@ -131,6 +131,10 @@ h3 {
   line-height: 1.4;
   font-feature-settings: "palt";
   text-wrap: balance;
+  word-break: keep-all;
+}
+h4 {
+  word-break: keep-all;
 }
 h1 {
   font-size: 2rem;
@@ -154,13 +158,43 @@ main {
 
 /* 一番上の帯とヘッダー */
 .band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: 44px;
   background: var(--ink);
   color: var(--white);
   font-size: 0.8125rem;
   line-height: 1.25rem;
   font-weight: 700;
-  padding: 6px var(--gap);
-  text-align: center;
+  word-break: keep-all;
+  padding: 0 var(--gap);
+}
+.band a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.band a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.band span:only-child {
+  margin: auto;
+}
+.band :focus-visible {
+  outline-color: var(--white);
+  outline-offset: -4px;
+  box-shadow: none;
 }
 .head {
   position: relative;
@@ -423,6 +457,10 @@ main {
   body {
     font-size: 1.0625rem;
   }
+  .band {
+    justify-content: center;
+    gap: 0 28px;
+  }
   .head .in {
     flex-wrap: nowrap;
     min-height: 76px;
@@ -578,7 +616,16 @@ main {
 .nl li>p:first-child {
   margin-top: 0;
 }
-.split>.nl,
+
+/* 番号の並びの下に置く、全部に共通の約束 */
+.after {
+  margin-top: 4px;
+  padding: 16px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  line-height: 1.7;
+}
+.split .nl,
 .split>.info {
   margin-top: 0;
 }
@@ -591,10 +638,6 @@ main {
 }
 .call .btn {
   margin-top: 24px;
-}
-.call .note {
-  font-size: 0.875rem;
-  margin-top: 12px;
 }
 .made {
   background: var(--white);
@@ -609,13 +652,14 @@ main {
 .made p {
   padding: 0 0 24px;
   max-width: 44em;
+  scroll-margin-top: 80px;
 }
 
 /* トップ: 最初の画面 */
 .hero {
   background: var(--plaster);
   overflow: hidden;
-  padding-top: 20px;
+  padding-top: 12px;
 }
 .hero .small {
   font-weight: 700;
@@ -640,7 +684,7 @@ main {
 .hero .act {
   display: flex;
   flex-direction: column;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 .hero .act .link {
   align-self: center;
@@ -737,7 +781,7 @@ main {
 .quote {
   background: var(--plaster);
 }
-.quote .after {
+.quote .next {
   margin-top: 16px;
 }
 .paper {
@@ -1035,6 +1079,12 @@ main {
   margin-top: 16px;
   width: 100%;
 }
+.grp .under {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  max-width: 44em;
+}
 
 /* 料金: 見積書の例 */
 table {
@@ -1085,7 +1135,16 @@ table {
   padding-top: 12px;
   font-weight: 800;
 }
+.est .cond {
+  margin: -8px 0 14px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.est .total .tag {
+  margin-left: 10px;
+}
 .est .total b {
+  margin-left: auto;
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1125,6 +1184,9 @@ table {
 }
 .faq details p {
   padding: 0 0 20px;
+}
+.faq details p+p {
+  margin-top: -8px;
 }
 
 /* 会社案内 */
@@ -1306,11 +1368,10 @@ textarea:focus-visible {
 .send {
   margin-top: 36px;
   border-top: 2px solid var(--ink);
-  padding-top: 20px;
+  padding-top: 28px;
 }
 .send .btn {
   width: 100%;
-  margin-top: 12px;
 }
 
 /* お問い合わせ: まちがいのとき */

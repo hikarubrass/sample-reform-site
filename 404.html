@@ -129,7 +129,7 @@
       padding: 0 var(--gap);
     }
 
-    /* 見出しを、言葉の途中で折らないためのまとまり */
+    /* 見出しを、言葉の途中で折らないためのまとまり。文字がとても大きいときは、中の <wbr> の所で折れる */
     .b {
       display: inline-block;
     }
@@ -140,6 +140,10 @@
       line-height: 1.4;
       font-feature-settings: "palt";
       text-wrap: balance;
+      word-break: keep-all;
+    }
+    h4 {
+      word-break: keep-all;
     }
     h1 {
       font-size: 2rem;
@@ -163,13 +167,43 @@
 
     /* 一番上の帯とヘッダー */
     .band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 12px;
+      min-height: 44px;
       background: var(--ink);
       color: var(--white);
       font-size: 0.8125rem;
       line-height: 1.25rem;
       font-weight: 700;
-      padding: 6px var(--gap);
-      text-align: center;
+      word-break: keep-all;
+      padding: 0 var(--gap);
+    }
+    .band a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .band a::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .band span:only-child {
+      margin: auto;
+    }
+    .band :focus-visible {
+      outline-color: var(--white);
+      outline-offset: -4px;
+      box-shadow: none;
     }
     .head {
       position: relative;
@@ -432,6 +466,10 @@
       body {
         font-size: 1.0625rem;
       }
+      .band {
+        justify-content: center;
+        gap: 0 28px;
+      }
       .head .in {
         flex-wrap: nowrap;
         min-height: 76px;
@@ -555,7 +593,9 @@
   <!-- 共通:header -->
   <a class="skip" href="#main">本文へ進む</a>
   <header>
-    <p class="band">制作サンプル・架空の会社です</p>
+    <div class="band">
+      <span>制作サンプル・架空の会社です</span>
+    </div>
     <div class="head">
       <div class="in">
         <a class="logo" href="index.html"><i></i>カベノウチ住まい店</a>
@@ -576,7 +616,7 @@
   <main id="main">
     <section class="top">
       <div class="in">
-        <h1><span class="b">ページが</span><span class="b">見つかりません</span></h1>
+        <h1><span class="b">ページが</span><span class="b">見つかり<wbr>ません</span></h1>
         <p class="lead">アドレスが変わったか、入力がちがうかもしれません。下から選び直してください。</p>
       </div>
     </section>

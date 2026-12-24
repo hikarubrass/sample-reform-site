@@ -21,7 +21,10 @@
   <!-- 共通:header -->
   <a class="skip" href="#main">本文へ進む</a>
   <header>
-    <p class="band">制作サンプル・架空の会社です</p>
+    <div class="band">
+      <span>制作サンプル・架空の会社です</span>
+      <a href="#made">工夫した点</a>
+    </div>
     <div class="head">
       <div class="in">
         <a class="logo" href="index.html"><i></i>カベノウチ住まい店</a>
@@ -44,10 +47,10 @@
     <div id="ask">
       <section class="top">
         <div class="in">
-          <h1 tabindex="-1"><span class="b">困っている所を、</span><span class="b">教えてください。</span></h1>
+          <h1 tabindex="-1"><span class="b">困っている<wbr>所を、</span><span class="b">教えて<wbr>ください。</span></h1>
           <p class="lead">工事の名前が分からなくても大丈夫です。「どこが」「どうなっているか」を、分かる範囲で書いてください。</p>
           <div class="notice">
-            <h2>このフォームは見本です</h2>
+            <h2>このフォームは<wbr>見本です</h2>
             <p>入力した内容は、外へ送られず、保存もされません。本当の名前やメールアドレスは入れないでください。</p>
             <p class="try"><button class="btn2" type="button" id="try" disabled>見本の内容を入れて試す</button></p>
           </div>
@@ -63,7 +66,7 @@
             <ul></ul>
           </div>
           <form id="form" novalidate autocomplete="off">
-            <p>「必須」と書いた4つを入力すると、送信のボタンを試せます。</p>
+            <p>「必須」と書いた4つを入力してください。</p>
             <p class="told" id="told" role="status"></p>
             <fieldset class="q" id="q-place" aria-describedby="q-place-help">
               <legend class="l">困っている場所<span class="req">必須</span></legend>
@@ -91,7 +94,7 @@
             </fieldset>
             <div class="q" id="q-name">
               <label class="l" for="name">お名前<span class="req">必須</span></label>
-              <p class="help" id="q-name-help">見本の名前を入れてください</p>
+              <p class="help" id="q-name-help">例）見本 花子</p>
               <input type="text" id="name" aria-describedby="q-name-help">
             </div>
             <div class="q" id="q-mail">
@@ -100,7 +103,6 @@
               <input type="email" id="mail" aria-describedby="q-mail-help">
             </div>
             <div class="send">
-              <p>押しても、外へは送られません。完了の画面が表示されます。</p>
               <button class="btn" type="submit" id="send" disabled>この内容で相談する</button>
             </div>
           </form>
@@ -108,7 +110,7 @@
       </section>
       <section class="sec gray after-send">
         <div class="in">
-          <h2><span class="b">相談のあとは、</span><span class="b">こう進みます</span></h2>
+          <h2><span class="b">相談の<wbr>あとは、</span><span class="b">こう<wbr>進みます</span></h2>
           <ol class="nl">
             <li>
               <p>3営業日以内に、メールでお返事します。</p>
@@ -129,8 +131,8 @@
     <template id="done">
       <section class="form done">
         <div class="in">
-          <h1 tabindex="-1"><span class="b">これは見本なので、</span><span class="b">送信されていません</span></h1>
-          <p class="lead">入力した内容は、外へ送られていません。このページを閉じると消えます。</p>
+          <h1 tabindex="-1"><span class="b">これは<wbr>見本<wbr>なので、</span><span class="b">送信されて<wbr>いません</span></h1>
+          <p class="lead">入力した内容は、このページを閉じると消えます。</p>
           <div class="box">
             <h2><span class="b">実際のサイトなら、</span><span class="b">ここに次の案内を</span><span class="b">出します</span></h2>
             <p>相談を受け付けました。3営業日以内に、メールでお返事します。家を見にうかがう日は、そのメールで相談して決めます。</p>
@@ -170,8 +172,8 @@
     <aside class="made" aria-label="この見本の工夫">
       <div class="in">
         <details>
-          <summary>制作の見本として、このページで工夫したこと</summary>
-          <p>必ず入力する欄を4つにしぼりました。前のページで選んだ場所は、はじめから選ばれています。</p>
+          <summary>このページで工夫した点</summary>
+          <p id="made">欄が多いと、書くのが大変です。必ず入力する欄は4つにしぼりました。サービスや料金で場所ごとの説明から進むと、その場所が選ばれています。選ばずに来ても、ここで選べます。</p>
         </details>
       </div>
     </aside>

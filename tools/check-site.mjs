@@ -43,6 +43,7 @@ for (const [file, text] of Object.entries(html)) {
   // 見本だと分かること
   check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
   check(text.includes('制作サンプル・架空の会社です'), `${file}: 帯がない`);
+  check(text.includes('href="#made"') === (file !== '404.html'), `${file}: 帯のリンクの有無がちがう`);
   check(/<title>[^<]*【制作サンプル】<\/title>/.test(text), `${file}: title に【制作サンプル】がない`);
   check(!text.includes('application/ld+json'), `${file}: 構造化データがある`);
   check(text.includes('class="bar"') === (file !== 'contact.html'), `${file}: 固定バーの有無がちがう`);

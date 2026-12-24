@@ -56,7 +56,7 @@
       inputs: [nameBox],
       check: () => {
         const count = lengthOf(textOf(nameBox));
-        if (!count) return 'お名前を入れてください。見本の名前で大丈夫です。';
+        if (!count) return 'お名前を入れてください。例）見本 花子';
         return count > MAX_NAME ? 'お名前は50字までで入れてください。' : '';
       },
     },
@@ -65,7 +65,7 @@
       inputs: [mail],
       check: () => {
         const text = textOf(mail);
-        if (!text) return 'メールアドレスを入れてください。hanako@example.com で試せます。';
+        if (!text) return 'メールアドレスを入れてください。例）hanako@example.com';
         return text.length <= MAX_MAIL && MAIL.test(text)
           ? ''
           : 'メールアドレスの形を確かめてください。例）hanako@example.com';
@@ -105,7 +105,9 @@
   const drawSummary = () => {
     const wrong = FIELDS.filter((field) => field.box.classList.contains('bad'));
     summary.hidden = !wrong.length;
-    summary.querySelector('h2').textContent = wrong.length ? `確かめてほしい所が${wrong.length}つあります` : '';
+    summary.querySelector('h2').innerHTML = wrong.length
+      ? `確かめて<wbr>ほしい所が<wbr>${wrong.length}つ<wbr>あります`
+      : '';
     summary.querySelector('ul').replaceChildren(
       ...wrong.map((field) => {
         const link = document.createElement('a');
