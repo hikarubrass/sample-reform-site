@@ -1138,6 +1138,9 @@ table {
   padding-top: 12px;
   font-weight: 800;
 }
+.yen {
+  white-space: nowrap;
+}
 .est .cond {
   margin: -8px 0 14px;
   font-size: 0.9375rem;
@@ -1563,10 +1566,53 @@ textarea:focus-visible {
 /* 文字をとても大きくしているとき。はみ出すより、折り返す */
 
 @media (max-width: 18.75em) {
+
+  /* 金額は桁の途中で折らない。入らないときは、項目の名前の下の行に置く */
   .job .m,
   .est td,
   .est .total b {
     white-space: normal;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .est table,
+  .est caption,
+  .est tbody,
+  .est tfoot {
+    display: block;
+  }
+  .est tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding: 10px 0;
+  }
+  .est tfoot tr {
+    border-top: 2px solid var(--ink);
+  }
+  .est td,
+  .est th,
+  .est tfoot * {
+    border-top: 0;
+    padding: 0;
+  }
+  .est tbody th {
+    flex: 1 1 5em;
+  }
+  .est td {
+    margin-left: auto;
+  }
+  .est .total b {
+    font-size: 1.25rem;
+  }
+  .mini {
+    grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr));
+    row-gap: 16px;
+  }
+  .mini li {
+    word-break: keep-all;
   }
   .job .see,
   .grp h3 {
