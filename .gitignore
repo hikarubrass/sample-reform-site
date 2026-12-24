@@ -1,6 +1,7 @@
 # デザインの資料は、決まり・画面の案・図・一覧と、最初の画面の画像だけを入れる
 /design/*
 !/design/design-guide.md
+!/design/design-guide-v1.md
 !/design/overview.png
 !/design/html/
 !/design/svg/
@@ -8,6 +9,11 @@
 /design/png/*
 !/design/png/top-pc-first.png
 !/design/png/top-sp-first.png
+!/design/v2/
+/design/v2/png/*
+!/design/v2/png/index-first-pc.png
+!/design/v2/png/index-first-sp.png
+!/design/v2/png/service-open-664-sp.png
 
 # 秘密の値
 .env
