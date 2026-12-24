@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="fig-scope-t"><title id="fig-scope-t">家の図。家の中の4つの場所は太い線で囲まれ、屋根、外壁、増築は囲みの外に灰色で描かれている。</title><style>.kz-line{fill:none;stroke:#26211e;stroke-width:1.6}
+.kz-thin{fill:none;stroke:#26211e;stroke-width:1}
+.kz-pale{fill:none;stroke:#cbc5c0;stroke-width:1}
+.kz-solid{fill:#26211e}
+.kz-white{fill:#fff;stroke:#26211e;stroke-width:1.6;stroke-linejoin:round}
+.kz-room{fill:#fff}
+.kz-under{fill:#f7f5f3}
+.kz-out{fill:#edecf1}
+.kz-soil{fill:#d8cec6}
+.kz-conc{fill:#bdb6b1;stroke:#26211e;stroke-width:1.2}
+.kz-water{fill:#e3e1ec}
+.kz-gray{fill:#dedbd9;stroke:#5a524c;stroke-width:1.2}
+.kz-open{stroke:#8a3f14;stroke-width:1.5;stroke-dasharray:4 2.6;stroke-linejoin:round}
+.kz-attic{fill:none;stroke:#8a3f14;stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.kz-lead{fill:none;stroke:#26211e;stroke-width:1}
+.kz-lead-o{fill:none;stroke:#8a3f14;stroke-width:1}
+.kz-t{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:15px;fill:#26211e;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.kz-to{fill:#8a3f14}
+.kz-no{fill:#26211e}
+.kz-non{fill:#fff;stroke:none;text-anchor:middle;font-weight:700}</style><defs><pattern id="fig-scope-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f8dec6"/><path d="M0 0V5" stroke="#8a3f14" stroke-width="1.5"/></pattern></defs><rect class="kz-soil" x="0" y="262" width="400" height="38"/><path class="kz-line" d="M0 262H400"/><path class="kz-gray" d="M18 122L160 46 302 122V136L160 62 18 136z"/><rect class="kz-gray" x="34" y="128" width="13" height="134"/><rect class="kz-gray" x="273" y="128" width="13" height="134"/><path class="kz-gray" d="M34 128L160 62 286 128z" style="fill:#f1efee"/><path class="kz-gray" d="M286 172H378V262H286z"/><rect x="50" y="131" width="220" height="131" fill="#fff" stroke="#26211e" stroke-width="5"/><path class="kz-line" d="M160 131V262M50 196H270"/><text class="kz-t" x="105" y="169" text-anchor="middle">お風呂・洗面</text><text class="kz-t" x="215" y="169" text-anchor="middle">台所・トイレ</text><text class="kz-t" x="105" y="234" text-anchor="middle">床・壁</text><text class="kz-t" x="215" y="234" text-anchor="middle">手すり・段差</text><text class="kz-t" x="248" y="60" text-anchor="start">屋根</text><path class="kz-lead" d="M246 62L226 88"/><circle cx="226" cy="88" r="2.6" fill="#26211e"/><text class="kz-t" x="322" y="158" text-anchor="start">外壁</text><path class="kz-lead" d="M318 153L280 153"/><circle cx="280" cy="153" r="2.6" fill="#26211e"/><text class="kz-t" x="332" y="222" text-anchor="middle">増築</text></svg>

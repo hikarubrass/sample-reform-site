@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="fig-step1-t"><title id="fig-step1-t">開ける</title><style>.kz-line{fill:none;stroke:#26211e;stroke-width:1.6}
+.kz-thin{fill:none;stroke:#26211e;stroke-width:1}
+.kz-pale{fill:none;stroke:#cbc5c0;stroke-width:1}
+.kz-solid{fill:#26211e}
+.kz-white{fill:#fff;stroke:#26211e;stroke-width:1.6;stroke-linejoin:round}
+.kz-room{fill:#fff}
+.kz-under{fill:#f7f5f3}
+.kz-out{fill:#edecf1}
+.kz-soil{fill:#d8cec6}
+.kz-conc{fill:#bdb6b1;stroke:#26211e;stroke-width:1.2}
+.kz-water{fill:#e3e1ec}
+.kz-gray{fill:#dedbd9;stroke:#5a524c;stroke-width:1.2}
+.kz-open{stroke:#8a3f14;stroke-width:1.5;stroke-dasharray:4 2.6;stroke-linejoin:round}
+.kz-attic{fill:none;stroke:#8a3f14;stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.kz-lead{fill:none;stroke:#26211e;stroke-width:1}
+.kz-lead-o{fill:none;stroke:#8a3f14;stroke-width:1}
+.kz-t{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:15px;fill:#26211e;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.kz-to{fill:#8a3f14}
+.kz-no{fill:#26211e}
+.kz-non{fill:#fff;stroke:none;text-anchor:middle;font-weight:700}</style><defs><pattern id="fig-step1-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f8dec6"/><path d="M0 0V5" stroke="#8a3f14" stroke-width="1.5"/></pattern></defs><rect class="kz-room" x="1" y="1" width="118" height="118"/><path class="kz-soil" d="M1 108H119V119H1z"/><path d="M26 18L94 14V108H26z" fill="#f7f5f3"/><rect class="kz-open" fill="url(#fig-step1-h)" x="50" y="16" width="20" height="80" /><rect class="kz-open" fill="url(#fig-step1-h)" x="27" y="96" width="66" height="12" /><path d="M50 78l5-6 4 5 5-8 6 7V96H50z" fill="#8a3f14"/><path class="kz-line" d="M26 108V18L38 20 48 15 60 19 74 13 84 17 94 14V108"/><path class="kz-white" d="M94 14L110 24V114L94 108z"/><path class="kz-line" d="M1 108H119"/><rect class="kz-line" x="1" y="1" width="118" height="118"/></svg>

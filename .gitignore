@@ -1,0 +1,27 @@
+# デザインの資料は、決まり・画面の案・図・一覧と、最初の画面の画像だけを入れる
+/design/*
+!/design/design-guide.md
+!/design/overview.png
+!/design/html/
+!/design/svg/
+!/design/png/
+/design/png/*
+!/design/png/top-pc-first.png
+!/design/png/top-sp-first.png
+
+# 秘密の値
+.env
+.env.*
+*.pem
+*.key
+
+# 書き出したもの・OS やエディタのごみ
+node_modules/
+*.zip
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
