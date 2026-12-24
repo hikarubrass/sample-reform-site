@@ -32,7 +32,7 @@ HTML・CSS・JavaScript だけです。フレームワーク・ビルド・外�
 ```
 index.html  service.html  price.html  company.html  contact.html  404.html
 style.css      全ページの見た目。前半が共通、後半がページごと
-script.js      スマホのメニュー
+script.js      スマホのメニュー、帯の「工夫した点」、固定バーの「相談する」
 contact.js     お問い合わせのフォーム
 images/        アイコン
 parts/         全ページ共通の部分（帯とメニュー・終わりの呼びかけ・フッター・固定バー）の元

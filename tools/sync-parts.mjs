@@ -30,8 +30,9 @@ function build(page, html) {
     (_, space, name) => {
       let part = read(`parts/${name}.html`);
       if (name === 'head' && page === '404') part = inline(part);
-      // 今いるページの印は、メニューの同じ行き先に付ける
+      // 今いるページの印は、メニューと固定バーの同じ行き先に付ける
       if (name === 'header') part = part.replace(/<nav[\s\S]*<\/nav>/, markCurrent);
+      if (name === 'bar') part = markCurrent(part);
       // 404 には「工夫した点」の説明がないので、帯のリンクも出さない
       if (name === 'header' && page === '404') part = part.replace(/ *<a href="#made">.*\n/, '');
       return `${space}<!-- 共通:${name} -->\n${indent(part, space)}\n${space}<!-- /共通:${name} -->`;
