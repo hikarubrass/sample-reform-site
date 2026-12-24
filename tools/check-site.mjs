@@ -1,0 +1,75 @@
+// 公開する前の機械の確かめ。まちがいがあれば、場所を出して終わる。
+//   node tools/check-site.mjs
+import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const PAGES = ['index', 'service', 'price', 'company', 'contact', '404'];
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const html = Object.fromEntries(PAGES.map((page) => [`${page}.html`, read(`${page}.html`)]));
+const wrong = [];
+const check = (ok, text) => {
+  if (!ok) wrong.push(text);
+  return ok;
+};
+const idsOf = (text) => [...text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+let links = 0;
+
+for (const [file, text] of Object.entries(html)) {
+  // リンクと読み込み: 行き先のファイルと id がある。サイトの外を指さない
+  for (const [, attr, value] of text.matchAll(/\s(href|src)="([^"]*)"/g)) {
+    if (value.startsWith('data:')) continue;
+    links++;
+    if (!check(!/^([a-z]+:|\/)/i.test(value), `${file}: 相対パスではない ${attr}="${value}"`)) continue;
+    const [path, id] = value.split('#');
+    const target = path.split('?')[0] || file;
+    if (!check(existsSync(new URL(target, root)), `${file}: ファイルがない ${value}`)) continue;
+    if (id) check(idsOf(html[target] ?? '').includes(id), `${file}: id がない ${value}`);
+  }
+  // id の重なりと、id を使うつながり
+  const ids = idsOf(text);
+  check(new Set(ids).size === ids.length, `${file}: 同じ id が2つある`);
+  for (const [, , value] of text.matchAll(/\s(for|aria-describedby|aria-labelledby|aria-controls)="([^"]+)"/g)) {
+    for (const id of value.split(' ')) check(ids.includes(id), `${file}: つながり先がない ${id}`);
+  }
+  for (const [, id] of text.matchAll(/url\(#([^)]+)\)/g)) check(ids.includes(id), `${file}: 模様がない ${id}`);
+  // 見出し: h1 は1つ。段を飛ばさない（template は、送信後に入れ替わる別の画面）
+  for (const part of [text.replace(/<template[\s\S]*<\/template>/, ''), ...(text.match(/<template[\s\S]*<\/template>/) ?? [])]) {
+    const levels = [...part.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    check(levels.filter((n) => n === 1).length === 1 && levels[0] === 1, `${file}: h1 が1つではない`);
+    check(levels.every((n, i) => !i || n <= levels[i - 1] + 1), `${file}: 見出しの段が飛んでいる`);
+  }
+  // 見本だと分かること
+  check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
+  check(text.includes('制作サンプル・架空の会社です'), `${file}: 帯がない`);
+  check(/<title>[^<]*【制作サンプル】<\/title>/.test(text), `${file}: title に【制作サンプル】がない`);
+  check(!text.includes('application/ld+json'), `${file}: 構造化データがある`);
+  check(text.includes('class="bar"') === (file !== 'contact.html'), `${file}: 固定バーの有無がちがう`);
+}
+
+// 料金: 決まっている金額＋開けてからの最大＝合計の最大。帯の割合も合う
+const yen = (text) => [...text.matchAll(/[\d,]+(?=円|〜)/g)].map((m) => Number(m[0].replaceAll(',', '')));
+const jobs = html['price.html'].split('<div class="job">').slice(1);
+check(jobs.length === 8, `price.html: 工事が8件ではない（${jobs.length}件）`);
+for (const job of jobs) {
+  const name = job.match(/<h4>(.*?)<\/h4>/)[1];
+  const [fixed, low, open, min, max] = yen([...job.matchAll(/class="m">(.*?)</g)].map((m) => m[1]).join(' '));
+  check(low === 0 && min === fixed && max === fixed + open, `price.html: 合計が合わない ${name}`);
+  check(job.includes(`width:${((fixed / max) * 100).toFixed(1)}%`), `price.html: 帯の割合が合わない ${name}`);
+}
+for (const table of html['price.html'].match(/<table>[\s\S]*?<\/table>/g)) {
+  const tops = [...table.matchAll(/<td>(.*?)<\/td>/g)].map((m) => yen(m[1]).at(-1));
+  const sum = tops.pop();
+  check(tops.reduce((a, b) => a + b) === sum, 'price.html: 見積書の小計が合わない');
+}
+
+// 全ページ共通の部分が、parts/ と同じ
+try {
+  execFileSync(process.execPath, [fileURLToPath(new URL('sync-parts.mjs', import.meta.url)), '--check']);
+} catch (error) {
+  check(false, String(error.stdout).trim());
+}
+
+console.log(wrong.length ? wrong.join('\n') : `問題なし（${PAGES.length}ページ・リンクと読み込み${links}件・料金${jobs.length}件）`);
+process.exitCode = wrong.length ? 1 : 0;
