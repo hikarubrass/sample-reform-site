@@ -147,7 +147,7 @@ h1{font-size:2rem}h2{font-size:1.6875rem}h3{font-size:1.25rem}
 .gauge{display:flex;height:12px;margin-top:12px}.gauge i{display:block;background:var(--ink)}.gauge b{display:block;background:var(--hatch);border:1.5px dashed var(--open-line);flex:1}
 .grp .btn2{margin-top:16px;width:100%}
 table{border-collapse:collapse;width:100%}
-.est caption{text-align:left;font-weight:800;font-size:1.25rem;padding-bottom:8px;line-height:1.4}
+.est caption{word-break:keep-all;text-align:left;font-weight:800;font-size:1.25rem;padding-bottom:8px;line-height:1.4}
 .est td,.est th{padding:10px 0;border-top:1px solid var(--rule);text-align:left;font-weight:400;line-height:1.6;vertical-align:top}
 .est td{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
 .est tfoot *{font-weight:800;border-top:2px solid var(--ink)}
@@ -161,7 +161,8 @@ table{border-collapse:collapse;width:100%}
 .nl li h3{font-size:1.1875rem}.nl li>*:not(h3){grid-column:2}.nl p{margin-top:6px}
 .after{margin-top:4px;padding:16px;border:2px solid var(--ink);font-weight:700;line-height:1.7}
 .grp .under{margin-top:16px;font-size:0.9375rem;line-height:1.7;max-width:44em}
-.yen{white-space:nowrap}
+.nw{white-space:nowrap}
+.keep{word-break:keep-all}
 .est .cond{margin:-8px 0 14px;font-size:0.9375rem;line-height:1.6}
 .gray{background:var(--plaster)}
 .faq{margin-top:20px;border-bottom:1px solid var(--ink)}
@@ -303,4 +304,6 @@ input:focus-visible,textarea:focus-visible{border-color:var(--ink);outline-offse
   .job .see,.grp h3{flex-wrap:wrap}
   .bar{position:static}
 }
+/* さらに細いとき。表の題の「決まっている」を1行に収める */
+@media (max-width:11em){.est caption{font-size:1.1rem}}
 @media print{.bar,.menu{display:none}}

@@ -1095,6 +1095,7 @@ table {
   width: 100%;
 }
 .est caption {
+  word-break: keep-all;
   text-align: left;
   font-weight: 800;
   font-size: 1.25rem;
@@ -1138,8 +1139,11 @@ table {
   padding-top: 12px;
   font-weight: 800;
 }
-.yen {
+.nw {
   white-space: nowrap;
+}
+.keep {
+  word-break: keep-all;
 }
 .est .cond {
   margin: -8px 0 14px;
@@ -1629,6 +1633,14 @@ textarea:focus-visible {
   .info td {
     border: 0;
     padding-top: 0;
+  }
+}
+
+/* さらに細いとき。表の題の「決まっている」を1行に収める */
+
+@media (max-width: 11em) {
+  .est caption {
+    font-size: 1.1rem;
   }
 }
 
