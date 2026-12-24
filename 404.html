@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 共通:head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20fill%3D%22%2326211e%22%20d%3D%22M6%203h7v26H6z%22%2F%3E%3Cpath%20fill%3D%22%23f8dec6%22%20d%3D%22M16%203h9v26h-9z%22%2F%3E%3Cpath%20stroke%3D%22%238a3f14%22%20stroke-width%3D%222%22%20d%3D%22M16%2010l7-7M16%2018l9-9M16%2026l9-9M21%2029l4-4%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238a3f14%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%203%22%20d%3D%22M26%203v26%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <style>
+    /* カベノウチ住まい店（制作サンプル）
+       1. 全ページ共通   404.html の中にも同じ内容が入る（tools/sync-parts.mjs が写す）
+       2. ページごと     トップ → サービス → 料金 → 会社案内 → お問い合わせ → 図
+       文字の大きさは rem、画面の幅の切りかえは em。ブラウザの文字の大きさの設定に合わせて、並びも変わる。 */
+
+    /* ==== 1. 全ページ共通 ==== */
+    :root {
+      --ink: #26211e;
+      --ink-sub: #5a524c;
+      --white: #fff;
+      --plaster: #edecf1;
+      --soil: #d8cec6;
+      --under: #f7f5f3;
+      --border: #847b74;
+      --rule: #cbc5c0;
+      --open-line: #8a3f14;
+      --open-line-dark: #6f300c;
+      --open-fill: #f8dec6;
+      --wood: #e7bc8e;
+      --outside: #dedbd9;
+      --cta: #3b35c4;
+      --cta-hover: #2b2699;
+      --error: #b3122f;
+      --sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      --gap: 16px;
+      --sec: 72px;
+      --hatch: repeating-linear-gradient(-45deg, var(--open-line) 0 1.5px, var(--open-fill) 1.5px 6px);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding: 16px 0 88px;
+    }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: 400 1rem/1.8 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    ul,
+    ol,
+    dl,
+    dd,
+    figure,
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    fieldset {
+      min-width: 0;
+    }
+    ul,
+    ol {
+      list-style: none;
+    }
+    legend {
+      padding: 0;
+    }
+    p,
+    dd,
+    dt,
+    li,
+    a {
+      text-wrap: pretty;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: .25em;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--white);
+    }
+    .vh {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      background: var(--white);
+      padding: 12px 16px;
+      z-index: 9;
+    }
+    .skip:not(:focus) {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+    .in {
+      max-width: 1168px;
+      margin: 0 auto;
+      padding: 0 var(--gap);
+    }
+
+    /* 見出しを、言葉の途中で折らないためのまとまり */
+    .b {
+      display: inline-block;
+    }
+    h1,
+    h2,
+    h3 {
+      font-weight: 800;
+      line-height: 1.4;
+      font-feature-settings: "palt";
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    h2 {
+      font-size: 1.6875rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+    }
+    main {
+      background: var(--white);
+    }
+    .sec {
+      padding: var(--sec) 0;
+    }
+    .lead {
+      margin-top: 16px;
+      max-width: 38em;
+    }
+
+    /* 一番上の帯とヘッダー */
+    .band {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.8125rem;
+      line-height: 1.25rem;
+      font-weight: 700;
+      padding: 6px var(--gap);
+      text-align: center;
+    }
+    .head {
+      position: relative;
+      background: var(--white);
+      border-bottom: 2px solid var(--ink);
+    }
+    .head .in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .logo i {
+      flex: none;
+      width: 18px;
+      height: 28px;
+      border-left: 5px solid var(--ink);
+      border-right: 2px dashed var(--open-line);
+      background: var(--hatch) 3px 0/8px 100% no-repeat;
+    }
+    .head .pc,
+    .menu {
+      display: none;
+    }
+    .nav a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav [aria-current] {
+      box-shadow: inset 6px 0 0 var(--ink);
+    }
+
+    /* スマホのメニュー。JavaScript が動かないときは、閉じずに並べておく */
+
+    @media not all and (min-width: 56.25em) {
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 8px;
+        flex-basis: 100%;
+        margin: 0 -12px;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 4px 12px;
+      }
+      .js .menu {
+        display: block;
+        font: 700 0.9375rem/1 var(--sans);
+        color: var(--ink);
+        background: none;
+        border: 2px solid var(--ink);
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 0;
+        cursor: pointer;
+      }
+      .js .nav {
+        display: none;
+      }
+      .js .menu[aria-expanded="true"]+.nav {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 2px);
+        margin: 0;
+        background: var(--white);
+        border-bottom: 2px solid var(--ink);
+        z-index: 5;
+      }
+      .js .nav a {
+        display: block;
+        padding: 14px var(--gap);
+        border-top: 1px solid var(--rule);
+      }
+      .js .nav a:focus-visible {
+        outline-offset: -3px;
+        box-shadow: none;
+      }
+    }
+
+    /* ボタンとリンク */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 12px 24px;
+      background: var(--cta);
+      color: var(--white);
+      font: 700 1.0625rem/1.4 var(--sans);
+      text-decoration: none;
+      border: 0;
+      border-radius: 4px;
+      transition: background-color .15s;
+      cursor: pointer;
+    }
+    .btn::after {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 2.5px 2.5px 0 0;
+      transform: rotate(45deg);
+    }
+    .btn:hover {
+      background: var(--cta-hover);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn2 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      font: 700 1rem/1.4 var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn2:hover {
+      background: var(--under);
+    }
+    .btn:disabled,
+    .btn2:disabled {
+      background: var(--rule);
+      color: var(--ink);
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn:disabled::after {
+      display: none;
+    }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+    }
+
+    /* 中のページの最初 */
+    .top {
+      background: var(--plaster);
+      padding: 36px 0 32px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .top h1 {
+      max-width: 19em;
+    }
+
+    /* 404 の行き先 */
+    .exits {
+      display: grid;
+      gap: 12px;
+      padding-top: 36px;
+      padding-bottom: 56px;
+    }
+
+    /* フッターと、スマホの下の固定バー */
+    .foot {
+      background: var(--ink);
+      color: var(--white);
+      padding: 40px 0 48px;
+    }
+    .foot .logo i {
+      border-left-color: var(--white);
+      border-right-color: var(--open-fill);
+    }
+    .foot :focus-visible {
+      outline-color: var(--white);
+      box-shadow: none;
+    }
+    .foot ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 24px;
+      margin: 16px 0;
+    }
+    .foot li a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+    }
+    .foot .about {
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      max-width: 60em;
+    }
+    .bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+      background: var(--white);
+      border-top: 2px solid var(--ink);
+      padding: 8px var(--gap) calc(8px + env(safe-area-inset-bottom));
+    }
+    .bar a {
+      min-height: 48px;
+      padding: 8px;
+    }
+    .has-bar {
+      padding-bottom: calc(3rem + 18px + env(safe-area-inset-bottom));
+      background: var(--ink);
+    }
+
+    /* 文字をとても大きくしているときは、固定バーで本文を隠さない */
+
+    @media (max-width: 18.75em) {
+      .bar {
+        position: static;
+      }
+      .has-bar {
+        padding-bottom: 0;
+      }
+    }
+
+    @media (min-width: 56.25em) {
+      :root {
+        --gap: 24px;
+        --sec: 112px;
+      }
+      html {
+        scroll-padding: 16px 0;
+      }
+      h1 {
+        font-size: 2.875rem;
+      }
+      h2 {
+        font-size: 2.375rem;
+      }
+      h3 {
+        font-size: 1.375rem;
+      }
+      body {
+        font-size: 1.0625rem;
+      }
+      .head .in {
+        flex-wrap: nowrap;
+        min-height: 76px;
+      }
+      .logo {
+        font-size: 1.375rem;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 0.9375rem;
+      }
+      .nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+      }
+      .nav [aria-current] {
+        box-shadow: inset 0 -4px 0 var(--ink);
+      }
+      .head .btn {
+        min-height: 48px;
+        font-size: 0.9375rem;
+        padding: 8px 18px;
+      }
+      .head .pc {
+        display: inline-flex;
+      }
+      .bar {
+        display: none;
+      }
+      .has-bar {
+        padding-bottom: 0;
+      }
+      .top {
+        padding: 64px 0 56px;
+      }
+      .exits {
+        display: flex;
+        padding-top: 56px;
+        padding-bottom: 96px;
+      }
+      .exits .btn2 {
+        min-height: 56px;
+      }
+    }
+
+    @media (min-width: 56.25em) and (max-width: 69.9375em) {
+      .nav {
+        gap: 16px;
+        font-size: 0.875rem;
+      }
+      .logo {
+        font-size: 1.125rem;
+      }
+      .head .btn {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      ::before,
+      ::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      .bar,
+      .menu {
+        display: none !important;
+      }
+      .has-bar {
+        padding-bottom: 0;
+      }
+    }
+  </style>
+  <script>
+    // 全ページ共通: スマホのメニューの開け閉め。
+    // 動かないときは、html に js が付かないので、メニューは開いたまま並ぶ（style.css）。
+    (() => {
+      'use strict';
+      document.documentElement.classList.add('js');
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.querySelector('.menu');
+        const nav = document.getElementById('nav');
+        const setOpen = (open) => {
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '閉じる' : 'メニュー';
+        };
+        const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+        button.addEventListener('click', () => setOpen(!isOpen()));
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !isOpen()) return;
+          setOpen(false);
+          button.focus();
+        });
+
+        // メニューの外へ進んだら閉じる。開いたままだと、進んだ先が隠れて見えない
+        const closeIfOutside = (event) => {
+          if (isOpen() && !nav.contains(event.target) && event.target !== button) setOpen(false);
+        };
+        document.addEventListener('focusin', closeIfOutside);
+        document.addEventListener('click', closeIfOutside);
+      });
+    })();
+  </script>
+  <!-- /共通:head -->
+  <title>ページが見つかりません｜カベノウチ住まい店【制作サンプル】</title>
+</head>
+<body class="has-bar">
+  <!-- 共通:header -->
+  <a class="skip" href="#main">本文へ進む</a>
+  <header>
+    <p class="band">制作サンプル・架空の会社です</p>
+    <div class="head">
+      <div class="in">
+        <a class="logo" href="index.html"><i></i>カベノウチ住まい店</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+        <nav class="nav" id="nav" aria-label="メニュー">
+          <a href="index.html">トップ</a>
+          <a href="service.html">サービス</a>
+          <a href="price.html">料金の目安</a>
+          <a href="company.html">会社案内</a>
+          <a href="contact.html">お問い合わせ</a>
+        </nav>
+        <a class="btn pc" href="contact.html">困っている所を相談する</a>
+      </div>
+    </div>
+  </header>
+  <!-- /共通:header -->
+
+  <main id="main">
+    <section class="top">
+      <div class="in">
+        <h1><span class="b">ページが</span><span class="b">見つかりません</span></h1>
+        <p class="lead">アドレスが変わったか、入力がちがうかもしれません。下から選び直してください。</p>
+      </div>
+    </section>
+    <div class="in exits">
+      <a class="btn" href="index.html">トップへ戻る</a>
+      <a class="btn2" href="service.html">サービスを見る</a>
+      <a class="btn2" href="price.html">料金の目安を見る</a>
+    </div>
+  </main>
+
+  <!-- 共通:footer -->
+  <footer class="foot">
+    <div class="in">
+      <a class="logo" href="index.html"><i></i>カベノウチ住まい店</a>
+      <p>家の中の、水まわり・床・壁・手すりの工事</p>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金の目安</a></li>
+        <li><a href="company.html">会社案内</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+      <p class="about"><b>この見本について</b><br>このサイトは、ホームページ制作の見本です。会社名・サービス・金額・地域はすべて架空で、工事の受付はしていません。電話番号と住所は載せていません。</p>
+    </div>
+  </footer>
+  <!-- /共通:footer -->
+  <!-- 共通:bar -->
+  <div class="bar">
+    <a class="btn2" href="price.html">料金の目安</a>
+    <a class="btn" href="contact.html">相談する</a>
+  </div>
+  <!-- /共通:bar -->
+
+  <!-- 「/foo/bar/」のような深いアドレスで開かれると、相対パスのリンクが切れる。
+       自分のアドレスから上へたどって style.css のあるフォルダを探し、リンクをそこからの道に直す -->
+  <script>
+    (async () => {
+      const parts = location.pathname.split('/').slice(0, -1);
+      const folders = parts.map((_, i) => `${location.origin}${parts.slice(0, parts.length - i).join('/')}/`);
+      for (const folder of folders) {
+        const found = await fetch(`${folder}style.css`, { method: 'HEAD' })
+          .then((res) => res.ok && /^text\/css/.test(res.headers.get('content-type')))
+          .catch(() => false);
+        if (!found) continue;
+        for (const link of document.querySelectorAll('a[href]')) {
+          const href = link.getAttribute('href');
+          if (!/^[#/]/.test(href)) link.href = folder + href;
+        }
+        return;
+      }
+    })();
+  </script>
+</body>
+</html>
