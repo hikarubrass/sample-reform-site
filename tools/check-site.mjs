@@ -33,7 +33,6 @@ for (const [file, text] of Object.entries(html)) {
   for (const [, , value] of text.matchAll(/\s(for|aria-describedby|aria-labelledby|aria-controls)="([^"]+)"/g)) {
     for (const id of value.split(' ')) check(ids.includes(id), `${file}: つながり先がない ${id}`);
   }
-  for (const [, id] of text.matchAll(/url\(#([^)]+)\)/g)) check(ids.includes(id), `${file}: 模様がない ${id}`);
   // 見出し: h1 は1つ。段を飛ばさない（template は、送信後に入れ替わる別の画面）
   for (const part of [text.replace(/<template[\s\S]*<\/template>/, ''), ...(text.match(/<template[\s\S]*<\/template>/) ?? [])]) {
     const levels = [...part.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
@@ -49,13 +48,26 @@ for (const [file, text] of Object.entries(html)) {
   check(text.includes('class="bar"') === (file !== 'contact.html'), `${file}: 固定バーの有無がちがう`);
 }
 
+// CSS から読む絵のファイルがある。404 は深いアドレスでも開かれるので、外のファイルを読まない
+for (const [, path] of read('style.css').matchAll(/url\(([^)]+)\)/g)) {
+  check(existsSync(new URL(path, root)), `style.css: 絵がない ${path}`);
+}
+check(!/(src|href)="images\/|url\(images\/|rel="stylesheet"|<script src/.test(html['404.html']), '404.html: 外のファイルを読んでいる');
+
+// サービスの4つの図: ラジオボタンが2つずつあり、はじめは「見て分かる所」。JavaScript がなくてもめくれる
+const looks = html['service.html'].split('<fieldset class="look"').slice(1);
+check(looks.length === 4, `service.html: めくる図が4つではない（${looks.length}つ）`);
+for (const look of looks) {
+  check(/class="shut" type="radio"[^>]* checked>/.test(look) && !/class="open" type="radio"[^>]* checked/.test(look), 'service.html: はじめの選び方がちがう');
+}
+
 // 料金: 決まっている金額＋開けてからの最大＝合計の最大。帯の割合も合う
 const yen = (text) => [...text.matchAll(/[\d,]+(?=円|〜)/g)].map((m) => Number(m[0].replaceAll(',', '')));
 const jobs = html['price.html'].split('<div class="job">').slice(1);
 check(jobs.length === 8, `price.html: 工事が8件ではない（${jobs.length}件）`);
 for (const job of jobs) {
-  const name = job.match(/<h4>(.*?)<\/h4>/)[1];
-  const [fixed, low, open, min, max] = yen([...job.matchAll(/class="m">(.*?)</g)].map((m) => m[1]).join(' '));
+  const name = job.match(/<h4>(.*?)<\/h4>/)[1].replaceAll('<wbr>', '');
+  const [fixed, low, open, min, max] = yen([...job.matchAll(/class="m">(.*?)<\/dd>/g)].map((m) => m[1].replaceAll('<wbr>', '')).join(' '));
   check(low === 0 && min === fixed && max === fixed + open, `price.html: 合計が合わない ${name}`);
   check(job.includes(`width:${((fixed / max) * 100).toFixed(1)}%`), `price.html: 帯の割合が合わない ${name}`);
 }
