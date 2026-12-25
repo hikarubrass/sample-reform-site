@@ -35,7 +35,7 @@ index.html  service.html  price.html  company.html  contact.html  404.html
 style.css      全ページの見た目
 script.js      スマホのメニュー、帯の「工夫した点」、固定バーの「相談する」
 contact.js     お問い合わせのフォーム
-images/        絵とアイコン（SVG）
+images/        絵とアイコン（SVG）と、共有されたときに出る画像 ogp.jpg（元は design/v2/src/ogp.html）
 parts/         全ページ共通の部分（帯とメニュー・終わりの呼びかけ・フッター・固定バーなど）の元
 tools/         共通の部分を写す道具と、公開前の確かめ
 screenshots/   画面の画像
@@ -68,6 +68,7 @@ python -m http.server 8000
 ## 公開するとき
 
 - ファイルをそのまま置きます。パスは全部相対なので、サブフォルダでも動きます
+- `<head>` の共有用の URL（`og:url`・`og:image`・`canonical`）だけは、公開した場所の完全な URL です。別の場所に置くときは書き直します
 - `404.html` を「見つからないページ」に使うよう、サーバーで設定します（GitHub Pages は設定なしで使われます）
 - `404.html` は深いアドレスでも開かれるため、CSS と絵を中に入れています。`tools/sync-parts.mjs` が、`style.css` から使う分だけを抜き出します。リンクは、JavaScript がサイトの場所を探して直します。JavaScript が動かないときにも深いアドレスからリンクを使えるようにするには、`tools/sync-parts.mjs` の `NOT_FOUND_BASE` に公開した場所（例: `/フォルダ名/`）を書いて、写し直します
 

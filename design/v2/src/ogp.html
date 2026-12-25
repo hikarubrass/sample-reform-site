@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>カベノウチ住まい店｜共有用の画像【制作サンプル】</title>
+<!-- 共有されたときに出る画像の元。1200×630 の画面で撮り、images/ogp.jpg に書き出す。色・書体・絵は style.css と images/ のもの -->
+<link rel="stylesheet" href="../../../style.css">
+<style>
+html, body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; }
+body { position: relative; display: block; }
+
+.og-band { position: absolute; inset: 0 0 auto; height: 76px; display: grid; place-items: center; background: var(--deep); color: var(--white); font: 700 36px/1 var(--sans); letter-spacing: .04em; }
+.og { --pw: 528px; --ph: calc(var(--pw) * .9365); position: absolute; inset: 76px 0 0; overflow: hidden; }
+.og > * { position: absolute; }
+.og .face { inset: 0; background-size: 150px auto; }
+.og .face i { position: absolute; top: 0; right: 0; bottom: 0; width: var(--pw); background: url(../../../images/hero-pc-dots.svg) 0 0 / var(--pw) auto repeat-y; }
+.og .inside { top: 0; right: 0; width: var(--pw); height: var(--ph); background: var(--inside) url(../../../images/hero-pc-in.svg) 0 0 / 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.og .flap { top: 0; right: 0; width: calc(var(--pw) * 1.1003); height: calc(var(--ph) * 1.1071); background: url(../../../images/hero-pc-flap.svg) 0 0 / 100% 100%; }
+.og .logo { left: 60px; top: 70px; gap: 20px; font-size: 60px; line-height: 1; white-space: nowrap; }
+.og .logo i { width: 56px; height: 65px; }
+.og h1 { left: 60px; top: 202px; font-size: 88px; line-height: 1.36; white-space: nowrap; }
+</style>
+</head>
+<body>
+<p class="og-band">制作サンプル・架空の会社です</p>
+<div class="og">
+  <div class="face leafy"><i></i></div>
+  <div class="inside"></div>
+  <div class="flap"></div>
+  <p class="logo"><i></i>カベノウチ住まい店</p>
+  <h1>壁の中の話を、<br>先にします。</h1>
+</div>
+</body>
+</html>

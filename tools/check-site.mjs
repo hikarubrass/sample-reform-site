@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+// 公開している場所。共有用の URL だけは、相対では書けない
+const SITE = 'https://hikarubrass.github.io/sample-reform-site/';
 const PAGES = ['index', 'service', 'price', 'company', 'contact', '404'];
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -18,7 +20,7 @@ let links = 0;
 
 for (const [file, text] of Object.entries(html)) {
   // リンクと読み込み: 行き先のファイルと id がある。サイトの外を指さない
-  for (const [, attr, value] of text.matchAll(/\s(href|src)="([^"]*)"/g)) {
+  for (const [, attr, value] of text.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/\s(href|src)="([^"]*)"/g)) {
     if (value.startsWith('data:')) continue;
     links++;
     if (!check(!/^([a-z]+:|\/)/i.test(value), `${file}: 相対パスではない ${attr}="${value}"`)) continue;
@@ -38,6 +40,16 @@ for (const [file, text] of Object.entries(html)) {
     const levels = [...part.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
     check(levels.filter((n) => n === 1).length === 1 && levels[0] === 1, `${file}: h1 が1つではない`);
     check(levels.every((n, i) => !i || n <= levels[i - 1] + 1), `${file}: 見出しの段が飛んでいる`);
+  }
+  // 共有されたときの表示: 自分の URL を指し、画像があり、題と説明がページと同じ
+  if (file !== '404.html') {
+    const meta = (name) => text.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1];
+    const url = SITE + (file === 'index.html' ? '' : file);
+    const image = meta('og:image') ?? '';
+    check(meta('og:url') === url && text.includes(`<link rel="canonical" href="${url}">`), `${file}: 共有用の URL がちがう`);
+    check(image.startsWith(SITE) && existsSync(new URL(image.slice(SITE.length), root)), `${file}: 共有用の画像がない`);
+    check(meta('og:title') === text.match(/<title>([^<]*)<\/title>/)[1] && meta('og:description') === meta('description'), `${file}: 共有用の題か説明が、ページとちがう`);
+    check(meta('twitter:card') === 'summary_large_image', `${file}: twitter:card がない`);
   }
   // 見本だと分かること
   check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
