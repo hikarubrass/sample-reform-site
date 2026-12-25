@@ -64,6 +64,8 @@ for (const [file, text] of Object.entries(html)) {
 for (const [, path] of read('style.css').matchAll(/url\(([^)]+)\)/g)) {
   check(existsSync(new URL(path, root)), `style.css: 絵がない ${path}`);
 }
+// 上のリンクの点検は canonical を外して数えるので、404 に入っていないことをここで見る
+check(!/canonical/i.test(html['404.html']), '404.html: canonical がある');
 check(!/(src|href)="images\/|url\(images\/|rel="stylesheet"|<script src/.test(html['404.html']), '404.html: 外のファイルを読んでいる');
 
 // サービスの4つの図: ラジオボタンが2つずつあり、はじめは「見て分かる所」。JavaScript がなくてもめくれる
