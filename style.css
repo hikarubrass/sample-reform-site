@@ -93,7 +93,7 @@ html:not(.js) .head .in { flex-wrap: wrap; padding-bottom: 8px; }
 .top { padding: 2.5rem 0 3rem; }
 .call .in { padding-top: 4rem; padding-bottom: 4.5rem; }
 .call .btn { width: 100%; margin-top: 1.75rem; }
-.made summary { display: flex; align-items: center; min-height: 60px; font-weight: 700; cursor: pointer; }
+.made summary { word-break: keep-all; display: flex; align-items: center; min-height: 60px; font-weight: 700; cursor: pointer; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 6px 0 auto; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
