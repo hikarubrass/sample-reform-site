@@ -60,7 +60,7 @@ a:hover { text-decoration-thickness: 2px; }
 .leafy { background: var(--wall) url(images/leaf-green.svg) 0 0 / 93px auto; }
 
 .band { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 var(--pad); background: var(--deep); color: var(--white); font-size: .8125rem; line-height: 1.4; }
-.band span { font-weight: 700; }
+.band span { font-weight: 700; word-break: keep-all; }
 .band a { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 .head { position: relative; background: var(--paper); }
 .head .in { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; }
