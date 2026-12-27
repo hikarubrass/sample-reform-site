@@ -516,6 +516,7 @@ textarea { min-height: 10.5rem; resize: vertical; }
   .hero { padding-bottom: calc(var(--ph) + var(--base) + .5rem); }
   .job .m, .total b { white-space: normal; word-break: keep-all; overflow-wrap: normal; }
   .notice { padding: 1rem 16px 1.25rem; }
+  .sumerr { padding: 1.25rem 12px; }
   .l { font-size: 1rem; }
   .hero h1 { font-size: 1.6rem; }
   h1 { font-size: 1.5rem; }
