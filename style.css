@@ -239,9 +239,10 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 
 .warn { margin-top: 1.25rem; padding: 14px 18px; background: var(--white); font-size: 1.0625rem; font-weight: 700; line-height: 1.7; max-width: 40rem; }
 .corner { display: block; width: min(15rem, 70vw); max-width: none; margin: 1rem calc(var(--pad) * -1) -3rem auto; }
 .grp { margin-top: 3.5rem; }
-.gh { display: grid; grid-template-columns: 8.5rem 1fr; gap: 18px; align-items: center; }
-.gh .peel { --s: .6; }
-.gh h3 { font-size: 1.625rem; }
+/* 名前の1かたまり（「お風呂・」など）が絵の横に入らないときは、名前が絵の下に回る */
+.gh { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.gh .peel { --s: .6; flex: 0 0 8.5rem; }
+.gh h3 { flex: 1 0 min-content; font-size: 1.625rem; overflow-wrap: normal; }
 .job { padding: 1.5rem 0 1.25rem; }
 .job + .job { border-top: 1px solid var(--line); }
 .job h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.6; }
@@ -525,6 +526,7 @@ textarea { min-height: 10.5rem; resize: vertical; }
   .band { flex-wrap: wrap; padding-top: 6px; }
   .band a { min-height: 44px; }
   .where li, .steps li, .gh { grid-template-columns: 1fr; gap: 8px; }
+  .gh { display: grid; }
   .where li { padding-right: 0; }
   .where li .d { padding: 0 var(--pad); }
   .steps img { max-width: 12rem; }
