@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; height: auto; }
 table { border-collapse: collapse; width: 100%; }
 [hidden] { display: none !important; }
 h1, h2, h3, .logo { font-family: var(--mincho); font-weight: 600; font-feature-settings: "palt"; }
-h1, h2, h3, h4, .ttl, .steps span, .mini span, .pick2 b, .pick label, .cuts span { word-break: keep-all; text-wrap: balance; }
+h1, h2, h3, h4, .ttl, .steps span:not(.nb), .mini span:not(.nb), .pick2 b, .pick label, .cuts span:not(.nb) { word-break: keep-all; text-wrap: balance; }
 h1, h2 { letter-spacing: .02em; }
 h1 { font-size: 2.25rem; line-height: 1.42; }
 h2 { font-size: 2rem; line-height: 1.48; }
@@ -46,8 +46,10 @@ h3 { font-size: 1.375rem; line-height: 1.5; }
 p, dd, li { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-.b { display: inline-block; }
-.nw, .m { white-space: nowrap; }
+/* 折るのは、nb（途中で折らない言葉）のあいだだけ。b は、入るかぎり1行にまとめるかたまり。
+   wbr・inline-block は、読み上げる名前に空白が入り、ページ内の検索でも見つからなくなるので使わない */
+.nb, .b, .nw, .m { white-space: nowrap; }
+:has(> .nb), :has(> .b) { word-break: normal; }
 .m { font-variant-numeric: tabular-nums; }
 .lead { margin-top: 1rem; max-width: 46rem; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--white); }
@@ -132,7 +134,7 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 
 .hero .t { position: relative; padding: 1.5rem var(--pad) 0; }
 .hero .small { font-size: .9375rem; font-weight: 700; line-height: 1.6; }
 .hero h1 { font-size: 2.875rem; line-height: 1.34; margin-top: .25rem; }
-.hero h1 .b { display: block; }
+.hero h1 { max-width: 9em; }
 .hero .sub { margin: .75rem 0 1rem; line-height: 1.75; }
 .act { display: flex; flex-direction: column; align-items: center; }
 .act .btn { width: 100%; }
@@ -230,9 +232,9 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 
 .shut:checked ~ .pick2 .l-shut::before, .open:checked ~ .pick2 .l-open::before { border: 6px solid var(--ink); }
 .shut:focus-visible ~ .pick2 .l-shut, .open:focus-visible ~ .pick2 .l-open { outline: 3px solid var(--ink); outline-offset: 4px; }
 .cuts { display: grid; gap: 20px; margin-top: 20px; padding: 20px; background: var(--mist); }
-.cuts b, .cuts span { display: block; line-height: 1.6; }
+.cuts b, .cuts span:not(.nb) { display: block; line-height: 1.6; }
 .cuts img { width: 100%; max-width: 20rem; margin: 6px 0; }
-.cuts span { font-size: .9375rem; }
+.cuts span:not(.nb) { font-size: .9375rem; }
 .no { background: var(--mist); }
 
 /* ==== 5. 料金 ==== */
@@ -402,7 +404,7 @@ textarea { min-height: 10.5rem; resize: vertical; }
   .hero .flap { width: calc(var(--pw) * 1.1003); height: calc(var(--ph) * 1.1071); background-image: url(images/hero-pc-flap.svg); transform-origin: 100% 0; }
   .hero .t { padding: 0 0 0 var(--pad); width: calc(100% - var(--pw) * .98); }
   .hero .small { font-size: 1.0625rem; }
-  .hero h1 { font-size: min(5.75rem, 6.4vw); margin-top: 1rem; white-space: nowrap; }
+  .hero h1 { font-size: min(5.75rem, 6.4vw); margin-top: 1rem; }
   .hero .sub { max-width: 32rem; margin: 1.5rem 0 1.875rem; line-height: 2; }
   .hero .act { flex-wrap: wrap; justify-content: flex-start; gap: 4px 28px; }
   .hero .btn { min-height: 64px; min-width: 0; padding: 8px 34px; border-radius: 32px; font-size: 1.125rem; }
@@ -420,6 +422,7 @@ textarea { min-height: 10.5rem; resize: vertical; }
   .more { display: flex; gap: 28px; align-items: center; padding-top: 2.75rem; }
   .worry { --sec: 8.5rem; }
   .worry h2 { font-size: min(3.5rem, 4vw); }
+  .worry .b.long, .name .b { white-space: normal; }
   .worry p { margin: 0; line-height: 2.1; }
   .worry p + p { margin-top: 1.5rem; }
   .papers { grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
@@ -501,6 +504,13 @@ textarea { min-height: 10.5rem; resize: vertical; }
   .head .btn.pc { display: inline-flex; min-height: 48px; padding: 6px 24px; font-size: .9375rem; }
 }
 /* ==== 9. 文字を大きくしたとき・動きを減らす ==== */
+/* 長いかたまりから順に、中の言葉のあいだでも折る */
+@media (max-width: 23em) {
+  .b.long { white-space: normal; }
+}
+@media (max-width: 18em) {
+  .b { white-space: normal; }
+}
 @media (max-width: 18em) {
   /* 絵の中の名前は、絵の下に並べる */
   .look .labs, .house .labs { position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px var(--pad) 0; }

@@ -27,7 +27,8 @@
     p, dd, li { text-wrap: pretty; }
     a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px; }
     a:hover { text-decoration-thickness: 2px; }
-    .b { display: inline-block; }
+    .nb, .b { white-space: nowrap; }
+    :has(> .nb), :has(> .b) { word-break: normal; }
     .lead { margin-top: 1rem; max-width: 46rem; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--white); }
     [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
@@ -106,6 +107,9 @@
     }
     @media (min-width: 66em) {
       .head .btn.pc { display: inline-flex; min-height: 48px; padding: 6px 24px; font-size: .9375rem; }
+    }
+    @media (max-width: 18em) {
+      .b { white-space: normal; }
     }
     @media (max-width: 15.9em) {
       .head .in { flex-wrap: wrap; gap: 0 12px; padding-bottom: 6px; }
@@ -204,11 +208,11 @@
   <a class="skip" href="#main">本文へ進む</a>
   <header>
     <div class="band">
-      <span>制作サンプル・<wbr>架空の<wbr>会社です</span>
+      <span><span class="nb">制作サンプル・</span><span class="nb">架空の</span><span class="nb">会社です</span></span>
     </div>
     <div class="head">
       <div class="in">
-        <a class="logo" href="index.html"><i></i><span>カベノウチ<wbr>住まい店</span></a>
+        <a class="logo" href="index.html"><i></i><span><span class="nb">カベノウチ</span><span class="nb">住まい店</span></span></a>
         <button class="menu" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
         <nav class="nav" id="nav" aria-label="メニュー">
           <a href="index.html">トップ</a>
@@ -217,7 +221,7 @@
           <a href="company.html">会社案内</a>
           <a href="contact.html">お問い合わせ</a>
         </nav>
-        <a class="btn pc" href="contact.html"><span>困っている所を<wbr>相談する</span></a>
+        <a class="btn pc" href="contact.html"><span><span class="nb">困っている所を</span><span class="nb">相談する</span></span></a>
       </div>
     </div>
   </header>
@@ -227,7 +231,7 @@
     <section class="top lost leafy">
       <div class="in">
         <div>
-          <h1><span class="b">ページが</span><span class="b">見つかり<wbr>ません</span></h1>
+          <h1><span class="b"><span class="nb">ページが</span></span><span class="b"><span class="nb">見つかり</span><span class="nb">ません</span></span></h1>
           <p class="lead">アドレスが変わったか、入力がちがうかもしれません。下から選び直してください。</p>
           <div class="exits">
             <a class="btn" href="index.html">トップへ戻る</a>
@@ -245,7 +249,7 @@
   <!-- 共通:footer -->
   <footer class="foot">
     <div class="in">
-      <a class="logo" href="index.html"><i></i><span>カベノウチ<wbr>住まい店</span></a>
+      <a class="logo" href="index.html"><i></i><span><span class="nb">カベノウチ</span><span class="nb">住まい店</span></span></a>
       <p>家の中の、水まわり・床・壁・手すりの工事</p>
       <ul>
         <li><a href="index.html">トップ</a></li>
@@ -260,7 +264,7 @@
   <!-- /共通:footer -->
   <!-- 共通:bar -->
   <div class="bar">
-    <a class="btn2" href="price.html"><span>料金の<wbr>目安</span></a>
+    <a class="btn2" href="price.html"><span><span class="nb">料金の</span><span class="nb">目安</span></span></a>
     <a class="btn" href="contact.html">相談する</a>
   </div>
   <!-- /共通:bar -->

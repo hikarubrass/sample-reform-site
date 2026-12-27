@@ -53,7 +53,9 @@ for (const [file, text] of Object.entries(html)) {
   }
   // 見本だと分かること
   check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
-  check(text.includes('<span>制作サンプル・<wbr>架空の<wbr>会社です</span>'), `${file}: 帯がない`);
+  check(text.replace(/<[^>]+>/g, '').includes('制作サンプル・架空の会社です'), `${file}: 帯がない`);
+  // 言葉の区切りは nb で囲む。wbr だと、読み上げる名前に空白が入る
+  check(!text.includes('<wbr'), `${file}: wbr がある`);
   check(text.includes('href="#made"') === (file !== '404.html'), `${file}: 帯のリンクの有無がちがう`);
   check(/<title>[^<]*【制作サンプル】<\/title>/.test(text), `${file}: title に【制作サンプル】がない`);
   check(!text.includes('application/ld+json'), `${file}: 構造化データがある`);
@@ -80,8 +82,8 @@ const yen = (text) => [...text.matchAll(/[\d,]+(?=円|〜)/g)].map((m) => Number
 const jobs = html['price.html'].split('<div class="job">').slice(1);
 check(jobs.length === 8, `price.html: 工事が8件ではない（${jobs.length}件）`);
 for (const job of jobs) {
-  const name = job.match(/<h4>(.*?)<\/h4>/)[1].replaceAll('<wbr>', '');
-  const [fixed, low, open, min, max] = yen([...job.matchAll(/class="m">(.*?)<\/dd>/g)].map((m) => m[1].replaceAll('<wbr>', '')).join(' '));
+  const name = job.match(/<h4>(.*?)<\/h4>/)[1].replace(/<[^>]+>/g, '');
+  const [fixed, low, open, min, max] = yen([...job.matchAll(/class="m">(.*?)<\/dd>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')).join(' '));
   check(low === 0 && min === fixed && max === fixed + open, `price.html: 合計が合わない ${name}`);
   check(job.includes(`width:${((fixed / max) * 100).toFixed(1)}%`), `price.html: 帯の割合が合わない ${name}`);
 }

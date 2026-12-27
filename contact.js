@@ -106,7 +106,7 @@
     const wrong = FIELDS.filter((field) => field.box.classList.contains('bad'));
     summary.hidden = !wrong.length;
     summary.querySelector('h2').innerHTML = wrong.length
-      ? `確かめて<wbr>ほしい所が<wbr>${wrong.length}つ<wbr>あります`
+      ? `<span class="nb">確かめて</span><span class="nb">ほしい所が</span><span class="nb">${wrong.length}つ</span><span class="nb">あります</span>`
       : '';
     summary.querySelector('ul').replaceChildren(
       ...wrong.map((field) => {
